@@ -1,0 +1,59 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Attractive Error Alert</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="errorAlert" role="alert" aria-live="assertive" aria-atomic="true" class="alert">
+      <div class="alert__icon" aria-hidden="true">
+        <!-- simple SVG icon -->
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3.3v6.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 14.2a.9.9 0 100-1.8.9.9 0 000 1.8z" fill="currentColor"/>
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-opacity="0.12" stroke-width="1.6"/>
+        </svg>
+      </div>
+
+      <div class="alert__content">
+        <div class="alert__title">
+          <span>Error!</span>
+        </div>
+        <div class="alert__message">
+          Something went wrong while saving changes. Please try again, or contact support if the problem persists.
+        </div>
+      </div>
+
+      <button type="button" class="alert__close" aria-label="Dismiss error" data-dismiss="#errorAlert">
+        <span class="sr-only">Dismiss</span>
+        <!-- simple close X -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      // Small progressive enhancement for dismiss with fade then remove.
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-dismiss]');
+        if (!btn) return;
+        const selector = btn.getAttribute('data-dismiss');
+        const el = document.querySelector(selector);
+        if (!el) return;
+
+        // Add closing class to animate out
+        el.classList.add('alert--closing');
+
+        // After transition, actually remove from DOM to avoid focus traps
+        const removeAfter = 300; // ms - match CSS durations
+        setTimeout(() => {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, removeAfter);
+      });
+    </script>
+  </body>
+</html>
